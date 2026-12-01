@@ -13,6 +13,21 @@ export default {
       },
     },
     extend: {
+      screens: {
+        // Horizontal pinned scroll needs width *and* height; a sideways phone is
+        // wide enough for md but far too short for the tall cards.
+        pin: { raw: "(min-width: 768px) and (min-height: 640px)" },
+        // Sticky stacking cards only when a whole card fits on screen.
+        tall: { raw: "(min-height: 640px)" },
+      },
+      fontFamily: {
+        sans: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["Geist Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        serif: ["Instrument Serif", "ui-serif", "Georgia", "serif"],
+      },
+      transitionTimingFunction: {
+        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

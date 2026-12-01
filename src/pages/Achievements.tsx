@@ -1,323 +1,191 @@
-import { Award, Trophy, BookOpen, Star, ExternalLink } from "lucide-react";
-import { motion } from "framer-motion";
-import { useEffect } from "react";
+import { useRef } from "react";
+import { ArrowUpRight, Star, Trophy, Medal } from "lucide-react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { achievements, certifications, proficiency } from "@/data/portfolio";
+import PageHeader from "@/components/PageHeader";
+import SplitReveal from "@/components/motion/SplitReveal";
+import Counter from "@/components/motion/Counter";
+import ScrambleText from "@/components/motion/ScrambleText";
 
-// MATRIX RAIN CANVAS
-const MatrixBackground = () => {
-  useEffect(() => {
-    const canvas = document.getElementById("matrixCanvas") as HTMLCanvasElement;
-    const ctx = canvas.getContext("2d")!;
+const Certifications = () => {
+  const root = useRef<HTMLElement>(null);
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const letters = "01<>[]{}/\\|+=-_*#@Ξλ";
-    const fontSize = 16;
-    const columns = canvas.width / fontSize;
-
-    const drops = Array(Math.floor(columns)).fill(1);
-
-    const draw = () => {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = "#00eaff";
-      ctx.font = `${fontSize}px monospace`;
-
-      for (let i = 0; i < drops.length; i++) {
-        const char = letters[Math.floor(Math.random() * letters.length)];
-        ctx.fillText(char, i * fontSize, drops[i] * fontSize);
-
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.95)
-          drops[i] = 0;
-
-        drops[i]++;
-      }
-    };
-    const interval = setInterval(draw, 50);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <canvas
-      id="matrixCanvas"
-      className="fixed inset-0 z-0 opacity-40 pointer-events-none"
-    ></canvas>
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      gsap.utils.toArray<HTMLElement>(".cert-row").forEach((row) => {
+        gsap.from(row, { y: 50, autoAlpha: 0, duration: 1.1, scrollTrigger: { trigger: row, start: "top 92%", once: true } });
+      });
+    },
+    { scope: root }
   );
-};
-
-const Achievements = () => {
-  const certifications = [
-    {
-      title: "On-Site PowerBI Developer Internship",
-      issuer: "Techoon Software Solution",
-      date: "Feb 2025",
-      description:
-        "On-site internship for PowerBI dashboard development.",
-      link: "https://drive.google.com/file/d/134Mg3c6Jzwae4dDFm9yxp5fMKXgNOCpJ/view?usp=sharing",
-    },
-    {
-      title: "Data Analyst Trainee",
-      issuer: "Trainity",
-      date: " July 2024",
-      description: "Data Analytics training with 8 hands on projects",
-      link: "https://drive.google.com/file/d/16ueEjTm-FIoiUc8jh09wpAXjHOAKTjee/view?usp=sharing",
-    },
-    {
-      title: "Front End Development Internship",
-      issuer: "KiraBiz Tech",
-      date: "Dec 2023",
-      description:
-        "Frontend Software development using HTML,CSS,JS,React+Redux",
-      link: "https://drive.google.com/file/d/1ZA4IxtQ0Hysy5TlNvCdvmJ14HlezH2oA/view?usp=drive_link",
-    },
-    {
-      title: "Generative AI Specialization",
-      issuer: "Udemy",
-      date: " Oct 2025",
-      description:
-        "NLP,Generative AI models, LangChain, RAG, Agents,Python ",
-      link: "https://drive.google.com/file/d/1iVxqdqqkVDEcvYPQklVGaHhCgjAFDgsp/view?usp=sharing",
-    },
-    {
-      title: "Data Science Applied Mathematics Specialisation",
-      issuer: "Udemy",
-      date: " Oct 2025",
-      description:
-        "Linear Algebra, Probablility, Statitcs, ML/DL Algorithms",
-      link: "https://drive.google.com/file/d/1iXkYwozkMoYHpM9FI-Ds4Apt7pdglbVu/view?usp=drive_link",
-    },
-    {
-      title: "PowerBI- Advance DAX Specialisation",
-      issuer: "Udemy",
-      date: " Feb 2025",
-      description:
-        "Report creation, Data Modelling, Data Cleaning, DAX, Grammar of Graphs",
-      link: "https://drive.google.com/file/d/167O-OBECTTd4xpiTiL2rhV4xqr6QRSPq/view?usp=drive_link",
-    },
-    {
-      title: "Prompt Engineering Specialization",
-      issuer: "Coursera-IBM",
-      date: " Feb 2024",
-      description:
-        "Prompt Engineering Fundamentals, Chain of Thought, Tree of thought, Type of prompting techniques",
-      link: "https://drive.google.com/file/d/1ZLD1VxFumPNYlcv4LhtFrszPXvZBG1mF/view?usp=drive_link",
-    },
-     {
-      title: "Data Analytics Specialisation",
-      issuer: "Microsoft+Linkedin",
-      date: " Feb 2025",
-      description:
-        "Understanding in-depth concepts behind data analysis and various other operations that follow the production line",
-      link: "https://drive.google.com/file/d/1pofqpWee0enexHyYhgH_hAz2hI5oNGmO/view?usp=drive_link",
-    },{
-      title: "Machine Learning Algorithms",
-      issuer: "Udemy",
-      date: " Nov 2025",
-      description:
-        "Indepth understanding of machine learning algorithms and the mathematics behind their functions.",
-      link: "https://drive.google.com/file/d/1OSLk7_OhzWexgBjki4FeLo6-QEOBlMp-/view?usp=sharing",
-    },{
-      title: "Deep Learning Architecture",
-      issuer: "Udemy",
-      date: " Nov 2025",
-      description:
-        "Understanding of ANN,CNN,RNN,LSTM,Transformers and implementing projects with the same.",
-      link: "https://drive.google.com/file/d/1l6h3QQFJMmPAfhhRs0dhOAeOn2U74dl7/view?usp=drive_link",
-    },
-  ];
-
-  const achievements = [
-    {
-      title: "Top Performer - Trainity Traineeship",
-      description:
-        "Recognized for outstanding performance in capstone projects and got a full refund of the course",
-      date: "2024",
-    },
-    {
-      title: "Mr.Personality (IERT)",
-      description:
-        "As a fresher in college,I participated and won the freshers' event by displaying my instrumental music performance and gained this title.",
-      date: "2021",
-    },
-    {
-      title: "National Level Athlete",
-      description:
-        "With over 14 years of experience, I have won the gold in Karate (4x national), Boxing(2x states), MMA",
-      
-    },
-  ];
-
-  const skills = [
-    { name: "Machine Learning", level: 90 },
-    { name: "Deep Learning", level: 85 },
-    { name: "Generative AI", level: 80 },
-    { name: "Data Analytics", level: 95 },
-    { name: "Python Programming", level: 95 },
-  ];
 
   return (
-    <div className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-black">
-
-      {/* MATRIX BACKGROUND */}
-      <MatrixBackground />
-
-      {/* FLOATING CYBER PARTICLES */}
-      <div className="cyber-particles pointer-events-none"></div>
-
-      {/* NEON GRID OVERLAY */}
-      <div className="absolute inset-0 cyber-grid opacity-25"></div>
-
-      <div className="relative container mx-auto px-4 md:px-8 z-10">
-
-        {/* HEADER */}
-        <motion.div
-          initial={{ opacity: 0, y: -40 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
-          <h1 className="glitch-text text-5xl md:text-7xl font-extrabold mb-6">
-            Achievements & Certifications
-          </h1>
-          <p className="text-lg text-cyan-300 max-w-2xl mx-auto">
-            A small intro to my medium sized life.
-          </p>
-        </motion.div>
-
-        {/* CERTIFICATIONS */}
-        <section className="mb-20">
-          <div className="max-w-5xl mx-auto">
-
-            <div className="flex items-center gap-3 mb-10">
-              <BookOpen className="w-8 h-8 text-cyan-400" />
-              <h2 className="text-3xl font-bold neon-subheading">
-                Certifications
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              {certifications.map((cert, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: -50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.15 }}
-                  whileHover={{ scale: 1.04 }}
-                  className="cyber-card p-6 rounded-2xl shadow-xl"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="cyber-icon">
-                      <Award className="w-6 h-6 text-cyan-300" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-bold text-white">
-                        {cert.title}
-                      </h3>
-                      <p className="text-cyan-300 text-sm">{cert.issuer}</p>
-                      <p className="text-gray-400 text-sm mt-2">
-                        {cert.description}
-                      </p>
-                      <p className="text-xs text-gray-500 mt-2">{cert.date}</p>
-
-                      {/* VIEW CERTIFICATE BUTTON */}
-                      <a
-                        href={cert.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="neon-cyber-btn inline-flex items-center gap-2 px-3 py-1 text-xs mt-4"
-                      >
-                        View Certificate <ExternalLink size={14} />
-                      </a>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ACHIEVEMENTS */}
-        <section className="mb-20">
-          <div className="max-w-5xl mx-auto">
-            <div className="flex items-center gap-3 mb-10">
-              <Trophy className="w-8 h-8 text-cyan-400" />
-              <h2 className="text-3xl font-bold neon-subheading">
-                Notable Achievements
-              </h2>
-            </div>
-
-            <div className="space-y-10">
-              {achievements.map((achievement, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: 50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.15 }}
-                  whileHover={{ scale: 1.03 }}
-                  className="cyber-card p-6 rounded-2xl"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="flex items-start gap-4">
-                      <div className="cyber-icon">
-                        <Star className="w-6 h-6 text-cyan-300" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-white">
-                          {achievement.title}
-                        </h3>
-                        <p className="text-gray-400">{achievement.description}</p>
-                      </div>
-                    </div>
-                    <div className="text-cyan-400 font-semibold">{achievement.date}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* SKILLS */}
-        <section>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="max-w-4xl mx-auto cyber-card p-10 rounded-2xl"
-          >
-            <h2 className="text-3xl font-bold text-center mb-10 neon-subheading">
-              Skill Proficiency
-            </h2>
-
-            <div className="space-y-8">
-              {skills.map((skill, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: idx * 0.1 }}
-                >
-                  <div className="flex justify-between mb-2">
-                    <span className="text-white font-medium">{skill.name}</span>
-                    <span className="text-cyan-400 font-semibold">
-                      {skill.level}%
-                    </span>
-                  </div>
-
-                  <div className="h-3 bg-gray-800 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${skill.level}%` }}
-                      transition={{ duration: 1.2 }}
-                      className="h-full neon-bar"
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
+    <section ref={root} data-island="Certifications" className="shell py-20 md:py-28">
+      <div className="mb-14 grid gap-6 md:grid-cols-12">
+        <ScrambleText className="label md:col-span-4 block" text="( 01 ) — Certifications" />
+        <SplitReveal as="h2" mode="lines" onScroll className="display text-4xl md:col-span-8 md:text-5xl lg:text-6xl">
+          Proof of <span className="serif italic text-primary">practice</span>
+        </SplitReveal>
       </div>
-    </div>
+
+      <div className="border-b border-border">
+        {certifications.map((cert, i) => (
+          <a
+            key={cert.title}
+            href={cert.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="View"
+            className="cert-row group relative grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 gap-y-2 overflow-hidden border-t border-border py-7 lg:grid-cols-12 lg:items-center lg:gap-6 lg:py-9"
+          >
+            {/* Fill sweeps up from the floor on hover */}
+            <span className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-card transition-transform duration-700 ease-out-expo group-hover:scale-y-100" />
+
+            <span className="font-mono text-xs text-muted-foreground lg:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+
+            <div className="transition-transform duration-700 ease-out-expo group-hover:translate-x-3 lg:col-span-5">
+              <h3 className="text-lg leading-tight md:text-2xl">{cert.title}</h3>
+              <p className="mt-1 text-sm text-primary">{cert.issuer}</p>
+            </div>
+
+            <p className="col-span-2 col-start-2 text-sm leading-relaxed text-foreground/55 [overflow-wrap:anywhere] lg:col-span-4 lg:col-start-auto">
+              {cert.description}
+            </p>
+
+            <div className="col-start-3 row-start-1 flex items-center justify-end gap-4 lg:col-span-2 lg:col-start-auto lg:row-start-auto">
+              <span className="hidden font-mono text-xs text-muted-foreground lg:inline">{cert.date}</span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </div>
+            <span className="col-span-2 col-start-2 font-mono text-xs text-muted-foreground lg:hidden">
+              {cert.date} · View Certificate
+            </span>
+            <span className="sr-only">View Certificate</span>
+          </a>
+        ))}
+      </div>
+    </section>
   );
 };
+
+const ICONS = [Trophy, Star, Medal];
+
+// Cards pin and stack; each earlier card recedes as the next slides over it.
+const Notable = () => {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      // Stacking only where the screen is tall enough to show a whole card
+      // (matches the `tall` breakpoint that makes the cards sticky).
+      const mm = gsap.matchMedia();
+      mm.add("(min-height: 640px)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".stack-card");
+        cards.forEach((card, i) => {
+          if (i === cards.length - 1) return;
+          gsap.to(card.firstElementChild, {
+            scale: 0.92,
+            filter: "brightness(0.45)",
+            ease: "none",
+            scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 20%", scrub: true },
+          });
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: root }
+  );
+
+  return (
+    <section ref={root} data-island="Achievements" className="shell py-20 md:py-28">
+      <div className="mb-14 grid gap-6 md:grid-cols-12">
+        <ScrambleText className="label md:col-span-4 block" text="( 02 ) — Notable Achievements" />
+        <SplitReveal as="h2" mode="lines" onScroll className="display text-4xl md:col-span-8 md:text-5xl lg:text-6xl">
+          Beyond the <span className="serif italic text-primary">code</span>
+        </SplitReveal>
+      </div>
+
+      <div className="space-y-6 md:space-y-10">
+        {achievements.map((a, i) => {
+          const Icon = ICONS[i % ICONS.length];
+          return (
+            <div key={a.title} className="stack-card tall:sticky" style={{ top: `${96 + i * 24}px` }}>
+              <div className="origin-top overflow-hidden rounded-3xl border border-border bg-card p-8 md:p-14">
+                <div className="flex flex-col justify-between gap-10 md:flex-row">
+                  <div className="flex items-start gap-5">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <span className="label pt-1">0{i + 1}</span>
+                  </div>
+                  {a.date && <span className="display text-5xl text-foreground/15 md:text-7xl">{a.date}</span>}
+                </div>
+                <h3 className="mt-12 max-w-3xl text-3xl leading-[1.05] md:text-5xl">{a.title}</h3>
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/60">{a.description}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
+
+const Proficiency = () => {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      gsap.utils.toArray<HTMLElement>(".prof-bar").forEach((bar) => {
+        gsap.fromTo(
+          bar,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 2, ease: "expo.out", scrollTrigger: { trigger: bar, start: "top 92%", once: true } }
+        );
+      });
+    },
+    { scope: root }
+  );
+
+  return (
+    <section ref={root} data-island="Proficiency" className="shell py-20 md:py-28">
+      <div className="mb-14 grid gap-6 md:grid-cols-12">
+        <ScrambleText className="label md:col-span-4 block" text="( 03 ) — Skill Proficiency" />
+        <SplitReveal as="h2" mode="lines" onScroll className="display text-4xl md:col-span-8 md:text-5xl lg:text-6xl">
+          Depth, <span className="serif italic text-primary">measured</span>
+        </SplitReveal>
+      </div>
+
+      <div className="md:ml-[33.333%]">
+        {proficiency.map((s) => (
+          <div key={s.name} className="border-t border-border py-7">
+            <div className="mb-4 flex items-baseline justify-between">
+              <span className="text-xl md:text-2xl">{s.name}</span>
+              <Counter value={s.level} suffix="%" className="font-mono text-sm tabular-nums text-primary" />
+            </div>
+            <div className="h-[3px] w-full overflow-hidden rounded-full bg-secondary">
+              <div className="prof-bar h-full origin-left rounded-full bg-primary" style={{ width: `${s.level}%` }} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+const Achievements = () => (
+  <>
+    <PageHeader eyebrow="Milestones" title="Achievements" accent="& Certifications." titleClassName="text-[11vw]">
+      <p className="text-xl leading-relaxed text-foreground/75 md:text-2xl">A small intro to my medium sized life.</p>
+    </PageHeader>
+    <Certifications />
+    <Notable />
+    <Proficiency />
+  </>
+);
 
 export default Achievements;
