@@ -25,7 +25,7 @@ export const profile = {
   intro:
     "I build and deploy LLM and agentic systems in production — currently the sole engineer for AI systems across eight institutions, from the first stakeholder conversation to a deployed, maintained system.",
   tagline: "Turning Data into Decisions. Turning Ideas into Intelligence.",
-  resume: "https://drive.google.com/file/d/1szeZfRnUwEC9BI2-DGE__CQt9oiA8BFN/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1OmKVH4nZfy_URTHpL-h1jOB_wsZ1SarD/view?usp=sharing",
   location: "Noida, India",
 };
 
